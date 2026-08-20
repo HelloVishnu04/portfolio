@@ -218,13 +218,26 @@ __marimo__/
 # ---- Frontend / build tooling ----
 # Vite / Node
 node_modules/
+dist/
+dist-ssr/
 .vite/
 *.local
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
 # OS / editor noise
 .DS_Store
 Thumbs.db
 *.log
+.vscode/
+.idea/
 
 instructions.md
 graphify-out/
