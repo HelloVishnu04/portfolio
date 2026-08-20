@@ -217,8 +217,7 @@ __marimo__/
 
 # ---- Frontend / build tooling ----
 # Vite / Node
-node_modules/
-.vite/
+
 *.local
 
 # OS / editor noise
