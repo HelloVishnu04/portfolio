@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vishnu Kumar — Resume (printable)</title>
+  <meta name="description" content="Printable résumé for Vishnu Kumar, Full-Stack & AI/ML Engineer.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --accent: #3b82f6;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #d1d5db;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 1.5in;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+      font-size: 11pt; line-height: 1.45; color: var(--ink);
+      background: #fff; max-width: 8.5in; margin-inline: auto;
+    }
+    h1 { font-size: 22pt; margin: 0 0 2pt; letter-spacing: -.02em; text-align: center; }
+    h2 { font-size: 13pt; border-top: 2px solid var(--accent); border-bottom: 1px solid var(--line);
+          padding: 3pt 0 2pt; margin: 1.1em 0 .45em; letter-spacing: .03em; text-transform: uppercase; font-weight: 700; }
+    h3 { font-size: 11pt; margin: .35em 0 .15em; font-weight: 700; }
+    h4 { font-size: 10pt; margin: .25em 0 .1em; font-weight: 600; color: var(--ink); }
+    p, li { margin: .15em 0; }
+    .muted { color: var(--muted); }
+    .tagline { color: var(--muted); font-size: 10.5pt; margin: 0 0 .9em; text-align: center; }
+    .contact { display: flex; justify-content: center; gap: .5em; flex-wrap: wrap; margin: .6em 0 1.1em; }
+    .contact a { color: var(--accent); text-decoration: none; }
+    .contact a::after { content: ' ·'; margin-left: .4em; }
+    .contact a:last-child::after { content: none; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: .5em; }
+    .role { color: var(--accent); font-weight: 600; }
+    .period { font-size: 9pt; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: .25em; margin: .3em 0; }
+    .tag { font-size: 8pt; background: #f1f5f9; border: 1px solid var(--line); border-radius: 4px; padding: 1pt 6pt; }
+    .skills { display: grid; grid-template-columns: repeat(2,1fr); gap: .6em; }
+    .skill-group { display: flex; flex-direction: column; gap: .2em; }
+    .skill-group .sg-label { font-size: 8.5pt; text-transform: uppercase; letter-spacing:.04em; color: var(--muted); }
+    .list { list-style: none; padding: 0; margin: 0; }
+    .list li { margin-bottom: .6em; }
+    .cert { font-size: 9pt; }
+    .photo { width: 1.6in; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); margin: .2em 0 .9em; }
+    .actions { margin-top: 1.5em; }
+    .btn { display: inline-block; padding: .45em .9em; border: 1px solid var(--line); border-radius: 6px; background: #f8fafc; font-size: 10pt; cursor: pointer; }
+    @media print {
+      body { padding: 0; }
+      .actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="resume" class="loading">Loading résumé…</div>
+  <div class="actions"><button class="btn" onclick="window.print()">Print / Save as PDF</button></div>
+
+  <script type="module">
+    const esc = (s) => (s == null ? '' : String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+    const fmt = (ym) => ym ? new Date(ym + '-01').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
+    const period = (start, end, current) => `${fmt(start)} – ${current || !end ? 'Present' : fmt(end)}`;
+    const link = (href, label) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
+
+    import profile from './src/data/profile.json';
+    import experience from './src/data/experience.json';
+    import work from './src/data/work.json';
+    import projects from './src/data/projects.json';
+    import academic from './src/data/academic.json';
+
+    async function load() {
+      return { profile, experience, work, projects, academic };
+    }
+
+    function tags(list, cls = 'tag') {
+      return list ? '<div class="tags">' + list.map(t => `<span class="${cls}">${esc(t)}</span>`).join('') + '</div>' : '';
+    }
+    function contactLinks(p) {
+      const items = [
+        ['GitHub', p.github, !!p.github],
+        ['LinkedIn', p.linkedin, !!p.linkedin],
+        ['Email', `mailto:${p.email}`, !!p.email],
+        ['Phone', `tel:${(p.phone||'').replace(/\s/g,'')}`, !!p.phone],
+      ];
+      return '<div class="contact">' + items.map(([l, h, ok]) => ok ? `<a href="${esc(h)}">${esc(l)}</a>` : '').join('') + '</div>';
+    }
+
+    function render(data) {
+      const { profile: p, experience, work, projects, academic } = data;
+      const skills = tags(Object.values(p.skills).flat(1), 'tag');
+      const skillGroups = Object.entries(p.skills).map(([label, items]) => `
+        <div class="skill-group">
+          <span class="sg-label">${esc(label)}</span>
+          <div class="tags">${items.map(i => `<span class="tag">${esc(i)}</span>`).join('')}</div>
+        </div>`).join('');
+      const years = experience.length ? (period(experience[0].startDate, experience[0].endDate, experience[0].current).split('–')[0]) : '';
+      let html = '';
+      html += `<header><h1>${esc(p.name)}</h1><p class="tagline">${esc(p.title)}</p>${contactLinks(p)}</header>`;
+      html += `<h2>Professional Summary</h2><p>${esc(p.bio)}</p>`;
+      html += `<h2>Skills</h2><div class="skills">${skillGroups}</div>`;
+      html += `<h2>Experience</h2><ul class="list">${experience.map(e => `
+        <li>
+          <div class="row"><span><strong>${esc(e.position)}</strong> · <span class="muted">${esc(e.company)}</span>${e.location ? ' · ' + esc(e.location) : ''}</span><span class="period">${period(e.startDate, e.endDate, e.current)}</span></div>
+          <p>${esc(e.description)}</p>${tags(e.technologies)}</li>`).join('')}</ul>`;
+      html += `<h2>Work / Case Studies</h2><ul class="list">${work.map(w => `
+        <li>
+          <div class="row"><strong>${esc(w.title)}</strong> <span class="muted">${esc(w.role)}</span><span class="period">${w.links ? Object.keys(w.links).map(k => link(w.links[k], k === 'live' ? 'Live' : 'Code')).join(' ') : ''}</span></div>
+          <p>${esc(w.excerpt)}</p>${tags(w.technologies)}</li>`).join('')}</ul>`;
+      html += `<h2>Projects</h2><ul class="list">${projects.map(pj => `
+        <li>
+          <div class="row"><strong>${esc(pj.title)}</strong><span class="period">${pj.links ? Object.keys(pj.links).map(k => link(pj.links[k], k === 'live' ? 'Live' : 'Code')).join(' ') : ''}</span></div>
+          <p>${esc(pj.description)}</p>${tags(pj.technologies)}${tags(pj.tags, 'tag')}</li>`).join('')}</ul>`;
+      html += `<h2>Education & Certifications</h2><ul class="list">${academic.map(a => `
+        <li>
+          <div class="row"><strong>${esc(a.type === 'certification' ? a.title : a.degree)}</strong> <span class="muted">${esc(a.type === 'certification' ? a.issuer : a.institution)}</span>${a.type !== 'certification' && a.location ? '<span class="muted"> · ' + esc(a.location) + '</span>' : ''}<span class="period">${a.type === 'certification' ? fmt(a.date) : period(a.startDate, a.endDate, !a.endDate)}</span></div>
+          <p class="cert">${esc(a.type === 'certification' ? (a.credentialId ? 'Credential ' + a.credentialId : '') : a.grade)}</p>${a.url ? `<p class="cert">${link(a.url, 'Verify →')}</p>` : ''}</li>`).join('')}</ul>`;
+      const contact = document.getElementById('resume');
+      contact.innerHTML = html;
+      // Removed photo injection for standard ATS style resume
+    }
+    load().then((data) => {
+      render(data);
+      setTimeout(() => window.print(), 500);
+    }).catch(() => {
+      document.getElementById('resume').textContent = 'Could not load résumé data.';
+    });
+  </script>
+</body>
+</html>

@@ -10,11 +10,9 @@ __pycache__/
 .Python
 build/
 develop-eggs/
-dist/
 downloads/
 eggs/
 .eggs/
-lib/
 lib64/
 parts/
 sdist/
@@ -216,3 +214,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- Frontend / build tooling ----
+# Vite / Node
+node_modules/
+.vite/
+*.local
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+
+instructions.md
+graphify-out/
+.agents/

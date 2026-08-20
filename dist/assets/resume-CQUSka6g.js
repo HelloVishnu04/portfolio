@@ -1,0 +1,18 @@
+import{a as e,i as t,n,r,t as i}from"./academic-D4GeF0J2.js";var a=e=>e==null?``:String(e).replace(/[&<>"']/g,e=>({"&":`&amp;`,"<":`&lt;`,">":`&gt;`,'"':`&quot;`,"'":`&#39;`})[e]),o=e=>e?new Date(e+`-01`).toLocaleDateString(`en-US`,{month:`short`,year:`numeric`}):``,s=(e,t,n)=>`${o(e)} – ${n||!t?`Present`:o(t)}`,c=(e,t)=>e?`<a href="${a(e)}" target="_blank" rel="noopener">${a(t)}</a>`:a(t);async function l(){return{profile:e,experience:t,work:r,projects:n,academic:i}}function u(e,t=`tag`){return e?`<div class="tags">`+e.map(e=>`<span class="${t}">${a(e)}</span>`).join(``)+`</div>`:``}function d(e){return`<div class="contact">`+[[`GitHub`,e.github,!!e.github],[`LinkedIn`,e.linkedin,!!e.linkedin],[`Email`,`mailto:${e.email}`,!!e.email],[`Phone`,`tel:${(e.phone||``).replace(/\s/g,``)}`,!!e.phone]].map(([e,t,n])=>n?`<a href="${a(t)}">${a(e)}</a>`:``).join(``)+`</div>`}function f(e){let{profile:t,experience:n,work:r,projects:i,academic:l}=e;u(Object.values(t.skills).flat(1),`tag`);let f=Object.entries(t.skills).map(([e,t])=>`
+        <div class="skill-group">
+          <span class="sg-label">${a(e)}</span>
+          <div class="tags">${t.map(e=>`<span class="tag">${a(e)}</span>`).join(``)}</div>
+        </div>`).join(``);n.length&&s(n[0].startDate,n[0].endDate,n[0].current).split(`–`)[0];let p=``;p+=`<header><h1>${a(t.name)}</h1><p class="tagline">${a(t.title)}</p>${d(t)}</header>`,p+=`<h2>Professional Summary</h2><p>${a(t.bio)}</p>`,p+=`<h2>Skills</h2><div class="skills">${f}</div>`,p+=`<h2>Experience</h2><ul class="list">${n.map(e=>`
+        <li>
+          <div class="row"><span><strong>${a(e.position)}</strong> · <span class="muted">${a(e.company)}</span>${e.location?` · `+a(e.location):``}</span><span class="period">${s(e.startDate,e.endDate,e.current)}</span></div>
+          <p>${a(e.description)}</p>${u(e.technologies)}</li>`).join(``)}</ul>`,p+=`<h2>Work / Case Studies</h2><ul class="list">${r.map(e=>`
+        <li>
+          <div class="row"><strong>${a(e.title)}</strong> <span class="muted">${a(e.role)}</span><span class="period">${e.links?Object.keys(e.links).map(t=>c(e.links[t],t===`live`?`Live`:`Code`)).join(` `):``}</span></div>
+          <p>${a(e.excerpt)}</p>${u(e.technologies)}</li>`).join(``)}</ul>`,p+=`<h2>Projects</h2><ul class="list">${i.map(e=>`
+        <li>
+          <div class="row"><strong>${a(e.title)}</strong><span class="period">${e.links?Object.keys(e.links).map(t=>c(e.links[t],t===`live`?`Live`:`Code`)).join(` `):``}</span></div>
+          <p>${a(e.description)}</p>${u(e.technologies)}${u(e.tags,`tag`)}</li>`).join(``)}</ul>`,p+=`<h2>Education & Certifications</h2><ul class="list">${l.map(e=>`
+        <li>
+          <div class="row"><strong>${a(e.type===`certification`?e.title:e.degree)}</strong> <span class="muted">${a(e.type===`certification`?e.issuer:e.institution)}</span>${e.type!==`certification`&&e.location?`<span class="muted"> · `+a(e.location)+`</span>`:``}<span class="period">${e.type===`certification`?o(e.date):s(e.startDate,e.endDate,!e.endDate)}</span></div>
+          <p class="cert">${a(e.type===`certification`?e.credentialId?`Credential `+e.credentialId:``:e.grade)}</p>${e.url?`<p class="cert">${c(e.url,`Verify →`)}</p>`:``}</li>`).join(``)}</ul>`;let m=document.getElementById(`resume`);m.innerHTML=p}l().then(e=>{f(e),setTimeout(()=>window.print(),500)}).catch(()=>{document.getElementById(`resume`).textContent=`Could not load résumé data.`});
+//# sourceMappingURL=resume-CQUSka6g.js.map

@@ -1,0 +1,97 @@
+/* ==========================================================================
+   THEME — colour palette, dark/light modes, gradients, backgrounds
+   ========================================================================== */
+:root {
+  /* ── accent palette ── */
+  --accent-1: #38bdf8;   /* sky / cyan      */
+  --accent-2: #3b82f6;   /* blue            */
+  --accent-3: #a78bfa;   /* violet          */
+  --accent-4: #f43f5e;   /* rose (accents)  */
+
+  /* ── light (default) palette ── */
+  --color-bg: #0b0f19;
+  --color-surface: rgba(15, 23, 42, 0.60);
+  --color-surface-2: rgba(255, 255, 255, 0.04);
+  --color-text: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-soft: rgba(255, 255, 255, 0.05);
+}
+
+/* Light theme overrides (toggled via [data-theme="light"]) */
+[data-theme="light"] {
+  --color-bg: #f0f4f8;
+  --color-surface: rgba(255, 255, 255, 0.75);
+  --color-surface-2: rgba(0, 0, 0, 0.04);
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-border: rgba(0, 0, 0, 0.09);
+  --color-border-soft: rgba(0, 0, 0, 0.05);
+  --color-ink: #0f172a;
+}
+
+:root {
+  --radius: 1.125rem;
+  --radius-full: 9999px;
+  --radius-sm: 0.5rem;
+  --shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --transition: 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-fast: 0.18s cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  --gradient-accent: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+  --gradient-surface: linear-gradient(160deg, rgba(56, 189, 248, 0.10), rgba(167, 139, 255, 0.08));
+}
+
+/* Page background — layered cosmic gradients that respect the theme */
+body {
+  background:
+    radial-gradient(1200px 600px at 70% -10%, color-mix(in srgb, var(--accent-1) 30%, transparent 70%), transparent 60%),
+    radial-gradient(1200px 700px at 20% 110%, color-mix(in srgb, var(--accent-3) 25%, transparent 75%), transparent 60%),
+    var(--color-bg);
+}
+
+/* ── reusable surface / glass primitives ── */
+.surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+.glass {
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
+}
+[data-theme="light"] .glass,
+[data-theme="light"] .surface {
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+  border-color: var(--color-border-soft);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Text */
+.text-accent { color: var(--accent-2); }
+.text-muted { color: var(--color-text-muted); }
+.gradient-text {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+.muted { color: var(--color-text-muted); }
+.small { font-size: 0.85em; }
+
+/* Containers */
+.container { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.5rem, 4vw, 3rem); }
+.wrapper { max-width: 76rem; margin: 0 auto; }
+
+/* Grid system */
+.grid { display: grid; gap: var(--gap); }
+.grid-2 { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: stretch; }
+.grid-3 { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: stretch; }
+@media (min-width: 60rem) {
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
